@@ -1,0 +1,176 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400&display=swap");
+
+:root {
+  --ink: #111;
+  --muted: #6b6b6b;
+  --paper: #fff;
+  --rule: #e6e6e6;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --pad: clamp(20px, 3.2vw, 64px);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { color: var(--muted); }
+
+/* ---------- Home: intro fills the whole screen ---------- */
+
+.intro {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--pad);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(160px, 18vw, 320px);
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--pad);
+  row-gap: clamp(28px, 5vh, 72px);
+}
+
+.intro__name {
+  grid-column: 1;
+  font-size: clamp(18px, 1.5vw, 24px);
+  line-height: 1.35;
+  margin: 0;
+  font-weight: 400;
+}
+
+.intro__photo {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #ececec;
+  display: block;
+}
+
+.intro__bio {
+  grid-column: 1;
+  align-self: center;
+  margin: 0;
+  max-width: 30ch;
+  font-size: clamp(26px, 3.6vw, 60px);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.intro__bio p { margin: 0 0 0.6em; }
+.intro__bio p:last-child { margin-bottom: 0; }
+
+.intro__foot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  font-size: clamp(18px, 1.5vw, 24px);
+}
+.intro__foot nav a + a { margin-left: 0.15em; }
+.intro__foot .meta {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .intro {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .intro__photo { grid-column: 1; grid-row: 2; width: 55%; }
+  .intro__bio { grid-row: 3; }
+}
+
+/* ---------- Project page ---------- */
+
+.topbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px var(--pad);
+  position: relative;
+}
+.topbar__title {
+  font-size: clamp(24px, 2.2vw, 36px);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.topbar__title span { color: var(--muted); margin: 0 0.12em; }
+.topbar__key {
+  position: absolute;
+  right: var(--pad);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-decoration: none;
+  background: #ececec;
+  border-radius: 999px;
+  padding: 7px 14px;
+}
+.topbar__key:hover { color: var(--ink); background: #e0e0e0; }
+
+.article {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 620px) 1fr;
+  column-gap: var(--pad);
+  padding: clamp(40px, 7vh, 96px) var(--pad) 120px;
+}
+
+.article__meta {
+  grid-column: 1;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.article__meta dl { margin: 0 0 18px; }
+.article__meta dd { margin: 0; }
+.article__meta .keys a { display: block; text-decoration: none; }
+.article__meta .keys b { font-weight: 400; display: inline-block; width: 3.5em; }
+
+.article__body { grid-column: 2; }
+
+.article__title {
+  text-align: center;
+  font-weight: 400;
+  font-size: clamp(34px, 3.6vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0 auto clamp(48px, 9vh, 110px);
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.article__body p {
+  font-size: clamp(18px, 1.35vw, 22px);
+  line-height: 1.6;
+  margin: 0 0 1.25em;
+}
+.article__body h2 {
+  font-weight: 500;
+  font-size: clamp(20px, 1.5vw, 24px);
+  margin: 2em 0 0.6em;
+}
+.article__body a { color: var(--muted); }
+.article__body a:hover { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .article { grid-template-columns: 1fr; }
+  .article__meta, .article__body { grid-column: 1; }
+  .article__meta { margin-bottom: 32px; }
+  .topbar__key { display: none; }
+}
