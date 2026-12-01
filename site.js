@@ -1,6 +1,6 @@
 // Keyboard shortcuts on project pages: H = home, S = share (copy link).
 (function () {
-  const home = document.querySelector(".topbar__title");
+  const home = document.querySelector("[data-home]");
 
   function share() {
     const url = location.href;
@@ -17,7 +17,7 @@
     el.style.cssText =
       "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);" +
       "background:#ececec;border-radius:999px;padding:8px 16px;" +
-      "font:13px var(--mono);";
+      "font:12px var(--mono);";
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 1400);
   }

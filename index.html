@@ -8,36 +8,66 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="intro">
-    <h1 class="intro__name">
-      <!-- EDIT: your full name and title -->
-      Nathan<br>
-      Your Title Here
-    </h1>
+  <main class="profile">
+    <section class="profile__header grid9">
+      <div class="profile__info">
+        <div>
+          <!-- EDIT: your full name and title -->
+          <p>Nathan</p>
+          <p>Your Title Here</p>
+        </div>
 
-    <!-- EDIT: replace with your photo, e.g. images/nathan.jpg -->
-    <img class="intro__photo" src="images/portrait.svg" alt="Portrait of Nathan">
+        <!-- EDIT: your bio. Links to project pages live in /projects. -->
+        <div class="profile__bio">
+          <p>
+            Nathan is a builder working on things worth caring about. Right now
+            that means <a href="projects/project-one.html">Project One</a>, a
+            one-line description of what it is. Before that came
+            <a href="projects/project-two.html">Project Two</a>. Replace this
+            paragraph with your own story — where you study or work, what you
+            have built, and what you are curious about.
+          </p>
+          <p>Based in: City, Country</p>
+        </div>
 
-    <!-- EDIT: write your intro. Each link goes to a project page in /projects. -->
-    <div class="intro__bio">
-      <p>
-        Nathan is a builder working on things worth caring about.
-        Right now that means <a href="projects/project-one.html">Project One</a>,
-        a one-line description of what it is. Before that came
-        <a href="projects/project-two.html">Project Two</a>.
-        Replace this paragraph with your own story.
-      </p>
-    </div>
-
-    <footer class="intro__foot">
-      <nav>
         <!-- EDIT: your links -->
-        <a href="https://github.com/">GitHub</a>,
-        <a href="https://www.linkedin.com/">LinkedIn</a>,
-        <a href="https://x.com/">Twitter</a>
-      </nav>
-      <span class="meta">Based in —</span>
-    </footer>
+        <p>
+          <a href="https://github.com/hanathan20-crypto">GitHub</a>,
+          <a href="https://www.linkedin.com/">LinkedIn</a>,
+          <a href="https://x.com/">Twitter</a>
+        </p>
+      </div>
+
+      <!-- EDIT: replace with your photo, e.g. images/nathan.jpg -->
+      <img class="profile__photo" src="images/portrait.svg" alt="Portrait of Nathan">
+    </section>
+
+    <section>
+      <p class="list__label">Projects by Nathan</p>
+      <!-- EDIT: one <li> per project, newest first -->
+      <ol class="list">
+        <li>
+          <a href="projects/project-one.html">
+            <span class="list__date">2026-12-01</span>
+            <span class="list__main">
+              <h2>Project One</h2>
+              <span>Nathan</span>
+            </span>
+            <span class="list__tags">Building, Research</span>
+          </a>
+        </li>
+        <li>
+          <a href="projects/project-two.html">
+            <span class="list__date">2026-06-01</span>
+            <span class="list__main">
+              <h2>Project Two</h2>
+              <span>Nathan</span>
+            </span>
+            <span class="list__tags">Building</span>
+          </a>
+        </li>
+      </ol>
+    </section>
   </main>
 </body>
 </html>
