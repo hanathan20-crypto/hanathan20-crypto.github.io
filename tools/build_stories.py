@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # (date, title, categories) — newest first, as shown on the homepage.
 STORIES = [
-    ("2026-12", "Losing My First Lead Investment: Shopstack", "Investments, Learnings"),
+    ("2026-12", "Losing an Investment I Led: Shopstack and My Learnings", "Investments, Learnings"),
     ("2026-11", "Hosting a Fireside with Craig Barratt, Chairman of Intel", "Ventures, Stories"),
     ("2026-10", "Interviewing Jeremy Cabral, Co-Founder of Finder", "Ventures, Stories"),
     ("2026", "My First Venture Investment: Fracta", "Investments, Collectibles"),
