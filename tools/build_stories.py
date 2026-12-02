@@ -15,6 +15,7 @@ STORIES = [
     ("2026-11", "Hosting a Fireside with Craig Barratt, Chairman of Intel", "Ventures, Stories"),
     ("2026-10", "Interviewing Jeremy Cabral, Co-Founder of Finder", "Ventures, Stories"),
     ("2026", "My First Venture Investment: Fracta", "Investments, Collectibles"),
+    ("2026", "Finalist at the 2026 Oceania Trans-Tasman Case Competition", "Competitions, Business"),
     ("2026-07", "Joining NextGen Ventures", "Ventures, Career"),
     ("2026-06", "Joining Superstat and Selling to Basketball Coaches", "Startups, Growth"),
     ("2026-01", "My Time at J.P. Morgan", "Finance, Career"),
