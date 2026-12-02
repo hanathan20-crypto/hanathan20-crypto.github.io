@@ -72,6 +72,8 @@ a:hover { color: var(--muted); }
 }
 .profile__bio p { margin-bottom: 16px; }
 .profile__bio p:last-child { margin-bottom: 0; }
+.profile__bio ul { margin: 0 0 16px; padding-left: 1.1em; }
+.profile__bio li + li { margin-top: 2px; }
 
 .profile__photo {
   grid-column: 8 / span 2;
