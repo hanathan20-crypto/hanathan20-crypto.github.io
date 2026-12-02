@@ -28,7 +28,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (/input|textarea/i.test(e.target.tagName)) return;
+    if (/input|textarea/i.test(e.target.tagName) || e.target.isContentEditable) return;
     const k = e.key.toLowerCase();
     if (k === "h" && home) location.href = home.href;
     if (k === "s") share();

@@ -88,6 +88,7 @@ PAGE = """<!doctype html>
   </article>
 
   <script src="../site.js"></script>
+  <script src="../edit.js"></script>
 </body>
 </html>
 """
