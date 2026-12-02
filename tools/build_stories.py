@@ -51,7 +51,7 @@ PAGE = """<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} — Nathan</title>
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=2">
 </head>
 <body>
   <header class="topbar">
@@ -92,7 +92,6 @@ ITEM = """        <li>
             <span class="list__date">{date}</span>
             <span class="list__main">
               <h2>{title}</h2>
-              <span>Nathan</span>
             </span>
             <span class="list__tags">{cats}</span>
           </a>

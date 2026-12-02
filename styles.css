@@ -50,10 +50,10 @@ a:hover { color: var(--muted); }
 .profile {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 108px var(--side) 96px;
+  padding: 56px var(--side) 96px;
   display: flex;
   flex-direction: column;
-  gap: 172px;
+  gap: 64px;
 }
 
 .grid9 {
@@ -68,12 +68,10 @@ a:hover { color: var(--muted); }
   grid-column: 1 / span 6;
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 24px;
 }
-.profile__bio p { margin-bottom: 16px; }
+.profile__bio p { margin-bottom: 12px; }
 .profile__bio p:last-child { margin-bottom: 0; }
-.profile__bio ul { margin: 0 0 16px; padding-left: 1.1em; }
-.profile__bio li + li { margin-top: 2px; }
 
 .profile__photo {
   grid-column: 8 / span 2;
@@ -84,10 +82,10 @@ a:hover { color: var(--muted); }
   display: block;
 }
 
-.list__label { margin-bottom: 44px; }
+.list__label { margin-bottom: 24px; }
 
 .list { list-style: none; margin: 0; padding: 0; }
-.list li + li { margin-top: 16px; }
+.list li + li { margin-top: 12px; }
 .list a {
   text-decoration: none;
   display: grid;
