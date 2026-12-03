@@ -28,7 +28,7 @@ STORIES = [
     ("2019–2024", "My Basketball Career", "Sports, Stories"),
     ("2019–2024", "My Years as a Competitive Swimmer", "Sports, Stories"),
     ("2019–2024", "Playing in the Senior Band", "Music, Stories"),
-    ("2018", "Becoming a Professional Pokémon Player", "Collectibles, Competitions, Stories"),
+    ("2018", "Playing Pokémon Cards Competitively", "Collectibles, Competitions, Stories"),
 ]
 
 
