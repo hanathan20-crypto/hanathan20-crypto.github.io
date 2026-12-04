@@ -22,7 +22,6 @@ STORIES = [
     ("2026-01", "My Time at J.P. Morgan", "Finance, Career"),
     ("2025-12", "Winning the Edtechnical AI Forecasting Competition", "AI, Competitions"),
     ("2025-01", "Receiving the Finance and Banking Co-op Scholarship", "Education"),
-    ("2025-01", "Starting University at UNSW", "Education"),
     ("2024-12", "Finishing High School", "Education, Stories"),
     ("2022", "Building a Battery-Powered Race Car – Energy Breakthrough Challenge (2nd Place)", "Engineering, Build"),
     ("2019–2024", "My Basketball Career", "Sports, Stories"),
