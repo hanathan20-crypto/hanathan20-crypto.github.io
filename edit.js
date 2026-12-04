@@ -2,6 +2,8 @@
 // (python3 tools/serve.py). Press E or click "Edit [E]" to edit text on
 // the page. Changes save to the file automatically as you type (and
 // again when you stop editing or leave the page). Esc stops editing.
+// If the file changed on disk after this page loaded (e.g. Claude edited
+// it), saving is refused so newer changes aren't overwritten; reload first.
 // On the live website this script does nothing.
 (function () {
   if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
@@ -20,6 +22,12 @@
   let editing = false;
   let dirty = false;
   let timer = null;
+  let conflict = false;
+  // The file's version when this page loaded; sent with each save.
+  let base = null;
+  fetch(target, { method: "HEAD", cache: "no-store" })
+    .then((r) => { base = r.headers.get("X-Mtime"); })
+    .catch(() => {});
 
   function render(msg) {
     chip.textContent = msg || (editing ? "Editing · saves automatically · Esc stop" : "Edit [E]");
@@ -37,18 +45,26 @@
 
   async function save(opts) {
     clearTimeout(timer);
-    if (!dirty) return;
+    if (!dirty || conflict) return;
     dirty = false;
     const keepalive = !!(opts && opts.leaving);
     if (!keepalive) render("Saving…");
     try {
       const res = await fetch(target, {
         method: "PUT",
-        headers: { "Content-Type": "text/html; charset=utf-8" },
+        headers: Object.assign({ "Content-Type": "text/html; charset=utf-8" },
+                               base ? { "X-Base-Mtime": base } : {}),
         body: serialize(),
         keepalive,
       });
+      if (res.status === 409) {
+        conflict = true;
+        setEditing(false);
+        render("Page changed on disk — press Cmd+R to reload, then edit again");
+        return;
+      }
       if (!res.ok) throw new Error(await res.text());
+      base = res.headers.get("X-Mtime") || base;
       if (!keepalive) {
         render("Saved");
         setTimeout(() => { if (!dirty) render(); }, 1200);
@@ -82,7 +98,7 @@
     timer = setTimeout(save, 700);
   });
 
-  chip.addEventListener("click", () => setEditing(!editing));
+  chip.addEventListener("click", () => { if (conflict) location.reload(); else setEditing(!editing); });
 
   document.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
@@ -90,7 +106,7 @@
       return;
     }
     if (e.key === "Escape" && editing) { setEditing(false); return; }
-    if (!editing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "e"
+    if (!editing && !conflict && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "e"
         && !/input|textarea/i.test(e.target.tagName)) {
       setEditing(true);
     }
