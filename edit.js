@@ -1,6 +1,7 @@
 // Local edit mode. Only active when previewing on this computer
 // (python3 tools/serve.py). Press E or click "Edit [E]" to edit text on
-// the page, Cmd/Ctrl+S to save it back to the file, Esc to stop editing.
+// the page. Changes save to the file automatically as you type (and
+// again when you stop editing or leave the page). Esc stops editing.
 // On the live website this script does nothing.
 (function () {
   if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
@@ -15,13 +16,48 @@
     "font:12px/15px 'IBM Plex Mono',SFMono-Regular,Menlo,monospace;letter-spacing:.02em;";
   document.body.appendChild(chip);
 
+  const target = location.pathname === "/" ? "/index.html" : location.pathname;
   let editing = false;
   let dirty = false;
+  let timer = null;
 
   function render(msg) {
-    chip.textContent = msg || (editing
-      ? (dirty ? "Unsaved · ⌘S save · Esc stop" : "Editing · ⌘S save · Esc stop")
-      : "Edit [E]");
+    chip.textContent = msg || (editing ? "Editing · saves automatically · Esc stop" : "Edit [E]");
+  }
+
+  function serialize() {
+    const doc = document.documentElement.cloneNode(true);
+    doc.querySelectorAll("[data-edit-ui]").forEach((n) => n.remove());
+    const body = doc.querySelector("body");
+    body.removeAttribute("contenteditable");
+    body.style.removeProperty("outline");
+    if (!body.getAttribute("style")) body.removeAttribute("style");
+    return "<!doctype html>\n" + doc.outerHTML + "\n";
+  }
+
+  async function save(opts) {
+    clearTimeout(timer);
+    if (!dirty) return;
+    dirty = false;
+    const keepalive = !!(opts && opts.leaving);
+    if (!keepalive) render("Saving…");
+    try {
+      const res = await fetch(target, {
+        method: "PUT",
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+        body: serialize(),
+        keepalive,
+      });
+      if (!res.ok) throw new Error(await res.text());
+      if (!keepalive) {
+        render("Saved");
+        setTimeout(() => { if (!dirty) render(); }, 1200);
+      }
+    } catch (err) {
+      dirty = true;
+      render("Save failed — is tools/serve.py running?");
+      console.error(err);
+    }
   }
 
   function setEditing(on) {
@@ -29,6 +65,7 @@
     document.body.contentEditable = on ? "true" : "false";
     chip.contentEditable = "false";
     document.body.style.outline = on ? "none" : "";
+    if (!on) save();
     render();
   }
 
@@ -37,32 +74,13 @@
     if (editing && e.target.closest("a") && !e.target.closest("[data-edit-ui]")) e.preventDefault();
   }, true);
 
-  document.addEventListener("input", () => { if (editing) { dirty = true; render(); } });
-
-  async function save() {
-    const doc = document.documentElement.cloneNode(true);
-    doc.querySelectorAll("[data-edit-ui]").forEach((n) => n.remove());
-    const body = doc.querySelector("body");
-    body.removeAttribute("contenteditable");
-    body.style.removeProperty("outline");
-    if (!body.getAttribute("style")) body.removeAttribute("style");
-    const html = "<!doctype html>\n" + doc.outerHTML + "\n";
-    render("Saving…");
-    try {
-      const res = await fetch(location.pathname === "/" ? "/index.html" : location.pathname, {
-        method: "PUT",
-        headers: { "Content-Type": "text/html; charset=utf-8" },
-        body: html,
-      });
-      if (!res.ok) throw new Error(await res.text());
-      dirty = false;
-      render("Saved");
-      setTimeout(() => render(), 1200);
-    } catch (err) {
-      render("Save failed — is tools/serve.py running?");
-      console.error(err);
-    }
-  }
+  document.addEventListener("input", () => {
+    if (!editing) return;
+    dirty = true;
+    render("Editing · unsaved…");
+    clearTimeout(timer);
+    timer = setTimeout(save, 700);
+  });
 
   chip.addEventListener("click", () => setEditing(!editing));
 
@@ -78,7 +96,11 @@
     }
   });
 
-  window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+  // Leaving the page (back button, link, closing the tab) saves anything pending.
+  window.addEventListener("pagehide", () => save({ leaving: true }));
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") save({ leaving: true });
+  });
 
   render();
 })();
