@@ -27,7 +27,6 @@ STORIES = [
     ("2022", "Building a Battery-Powered Race Car – Energy Breakthrough Challenge (2nd Place)", "Engineering, Build"),
     ("2019–2024", "My Basketball Career", "Sports, Stories"),
     ("2019–2024", "My Years as a Competitive Swimmer", "Sports, Stories"),
-    ("2019–2024", "Playing in the Senior Band", "Music, Stories"),
     ("2018", "Playing Pokémon Cards Competitively", "Collectibles, Competitions, Stories"),
 ]
 
