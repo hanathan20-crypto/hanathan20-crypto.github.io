@@ -14,6 +14,6 @@ Static site — no build step. Open `index.html` in a browser.
 
 1. Run `python3 tools/serve.py` and open http://localhost:8137/
 2. Press **E** (or click "Edit [E]" at the bottom), click into any text and type.
-3. Press **Cmd+S** to save to the file, **Esc** to stop editing.
+3. Changes save to the file automatically as you type. **Esc** stops editing.
 
 Edit mode only exists on your own computer; the live site never shows it.
